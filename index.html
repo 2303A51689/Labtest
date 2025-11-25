@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mobile Recharge Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .box {
+            width: 320px;
+            margin: 60px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            width: 95%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid gray;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        #msg {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <h3>Mobile Recharge</h3>
+
+    <label>Enter Mobile Number</label>
+    <input type="text" id="mobile" placeholder="10-digit number">
+
+    <label>Enter Recharge Amount</label>
+    <input type="number" id="amount" min="10" max="1000" placeholder="₹10 - ₹1000">
+
+    <button onclick="recharge()">Recharge</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function recharge() {
+    let mobile = document.getElementById("mobile").value;
+    let amount = parseInt(document.getElementById("amount").value);
+    let msg = document.getElementById("msg");
+
+    // Mobile number validation
+    if (mobile.length !== 10 || isNaN(mobile)) {
+        msg.style.color = "red";
+        msg.innerHTML = "❌ Invalid Mobile Number";
+        return;
+    }
+
+    // Boundary Value Analysis for recharge amount
+    if (amount < 10 || amount > 1000 || isNaN(amount)) {
+        msg.style.color = "red";
+        msg.innerHTML = "❌ Amount must be between ₹10 and ₹1000";
+        return;
+    }
+
+    msg.style.color = "green";
+    msg.innerHTML = "✅ Recharge Successful for ₹" + amount;
+}
+</script>
+
+</body>
+</html>
